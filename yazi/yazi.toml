@@ -1,0 +1,28 @@
+[mgr]
+show_hidden = true
+
+[opener]
+edit = [{ run = 'nvim "$@"', block = true, for = "unix" }]
+play = [{ run = 'mpv "$@"', block = true, for = "unix" }]
+
+[open]
+prepend_rules = [
+  # Media first
+  { mime = "{audio,video}/*", use = "play" },
+
+  # Text after
+  { mime = "text/*", use = "edit" },
+]
+
+[plugin]
+
+prepend_previewers = [
+  { mime = "text/*", run = "bat" },
+  { mime = "application/json", run = "bat" },
+  { mime = "*/{xml,javascript,x-wine-extension-ini}", run = "bat" },
+  { url = "*.toml", run = "bat" },
+  { url = "*.conf", run = "bat" },
+  { url = "*.ini", run = "bat" },
+  { url = "*.service", run = "bat" },
+  { url = "*.sh", run = "bat" },
+]
